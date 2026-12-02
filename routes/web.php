@@ -11,7 +11,8 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-//Auth controller routes
+
+// Auth controller routes
 
 Route::get('/register', [RegisterController::class, 'show'])
     ->name('register');
@@ -23,13 +24,23 @@ Route::get('/login', [LoginController::class, 'show'])
 
 Route::post('/login', [LoginController::class, 'login']);
 
+
+// Guest mode
+
 Route::get('/guest/tasks', function () {
+
+    session(['guest_mode' => true]);
+
     return view('tasks.index', [
         'tasks' => collect(),
+        'guestMode' => true,
     ]);
 })->name('guest.tasks');
 
-Route::middleware('auth')->group(function () {
+
+// Task routes
+
+Route::middleware(['guest.mode', 'auth'])->group(function () {
 
     Route::get('/tasks/bin', [TaskController::class, 'bin'])
         ->name('tasks.bin');
@@ -47,6 +58,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/tasks/{task}/force-delete', [TaskController::class, 'forceDelete'])
         ->withTrashed()
         ->name('tasks.forceDelete');
+});
+
+
+// Authenticated routes
+
+Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
@@ -56,6 +73,9 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
         ->name('profile.password.update');
+
+
+    // API routes
 
     Route::prefix('api')->group(function () {
 
@@ -85,6 +105,8 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+
+// Password reset routes
 
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotPasswordForm'])
     ->name('password.request');

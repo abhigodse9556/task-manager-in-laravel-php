@@ -15,7 +15,8 @@
     </style>
 </head>
 
-<body data-authenticated="{{ auth()->check() ? 'true' : 'false' }}">
+<body data-authenticated="{{ auth()->check() ? 'true' : 'false' }}"
+    data-guest-mode="{{ $guestMode ?? false ? 'true' : 'false' }}">
 
     <!-- <nav>
         <div>Task Manager</div>

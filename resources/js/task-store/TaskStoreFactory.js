@@ -4,9 +4,15 @@ import { IndexedDBTaskStore } from "./IndexedDBTaskStore";
 export function createTaskStore() {
     const isAuthenticated = document.body.dataset.authenticated === "true";
 
+    const isGuestMode = document.body.dataset.guestMode === "true";
+
     if (isAuthenticated) {
         return new LaravelTaskStore();
     }
 
-    return new IndexedDBTaskStore();
+    if (isGuestMode) {
+        return new IndexedDBTaskStore();
+    }
+
+    return null;
 }
