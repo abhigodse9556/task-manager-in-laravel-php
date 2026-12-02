@@ -28,7 +28,7 @@
     </div>
     <span id="apply-filter-btn" class="visible text-sm text-right underline md:hidden">Apply filters</span>
 
-    <div class="task-list">
+    <!-- <div class="task-list">
 
         @if ($tasks->isEmpty())
         <div class="no-tasks-container">
@@ -45,7 +45,11 @@
 
         @endforeach
 
-    </div>
+    </div> -->
+
+    @include('tasks.partials.task-list', [
+    'tasks' => $tasks,
+    ])
 
 </div>
 

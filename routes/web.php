@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Task;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 Route::get('/', function () {
     return view('welcome');
@@ -48,6 +51,55 @@ Route::get('/guest/tasks/create', function () {
         'guestMode' => true,
     ]);
 })->name('guest.tasks.create');
+
+Route::post('/guest/tasks/render', function (Request $request) {
+
+    $validated = $request->validate([
+        'tasks' => ['array'],
+
+        'tasks.*.id' => ['required'],
+        'tasks.*.title' => ['required', 'string'],
+        'tasks.*.description' => ['nullable', 'string'],
+        'tasks.*.status' => ['required', 'string'],
+        'tasks.*.priority' => ['required', 'string'],
+        'tasks.*.due_date_time' => ['nullable'],
+        'tasks.*.completed_at' => ['nullable'],
+        'tasks.*.created_at' => ['nullable'],
+        'tasks.*.updated_at' => ['nullable'],
+        'tasks.*.deleted_at' => ['nullable'],
+    ]);
+
+    $tasks = collect($validated['tasks'] ?? [])
+        ->map(function ($data) {
+
+            $task = new Task();
+
+            $task->setRawAttributes([
+                'id' => $data['id'],
+                'title' => $data['title'],
+                'description' => $data['description'] ?? '',
+                'status' => $data['status'],
+                'priority' => $data['priority'],
+                'due_date_time' => $data['due_date_time'] ?? null,
+                'completed_at' => $data['completed_at'] ?? null,
+                'created_at' => $data['created_at'] ?? null,
+                'updated_at' => $data['updated_at'] ?? null,
+                'deleted_at' => $data['deleted_at'] ?? null,
+            ]);
+
+            if ($task->due_date_time) {
+                $task->due_date_time = Carbon::parse(
+                    $task->due_date_time
+                );
+            }
+
+            return $task;
+        });
+
+    return view('tasks.partials.task-list', [
+        'tasks' => $tasks,
+    ]);
+})->name('guest.tasks.render');
 
 
 // Task routes
