@@ -43,6 +43,12 @@ Route::get('/guest/tasks', function () {
         );
 })->name('guest.tasks');
 
+Route::get('/guest/tasks/create', function () {
+    return view('tasks.create', [
+        'guestMode' => true,
+    ]);
+})->name('guest.tasks.create');
+
 
 // Task routes
 

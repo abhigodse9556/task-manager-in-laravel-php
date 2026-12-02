@@ -10,20 +10,23 @@ class GuestModeMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // Authenticated users can access the normal task routes.
         if ($request->user()) {
             return $next($request);
         }
 
-        // Guest mode is active.
-        if (
+        $guestMode =
             session('guest_mode') ||
-            $request->cookie('guest_mode') === '1'
-        ) {
+            $request->cookie('guest_mode') === '1';
+
+        if ($guestMode) {
+
+            if ($request->routeIs('tasks.create')) {
+                return redirect()->route('guest.tasks.create');
+            }
+
             return redirect()->route('guest.tasks');
         }
 
-        // Normal unauthenticated visitor.
         return redirect()->route('login');
     }
 }
