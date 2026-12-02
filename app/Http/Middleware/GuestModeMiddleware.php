@@ -24,6 +24,13 @@ class GuestModeMiddleware
                 return redirect()->route('guest.tasks.create');
             }
 
+            if ($request->routeIs('tasks.show')) {
+                return redirect()->route(
+                    'guest.tasks.show',
+                    $request->route('task')
+                );
+            }
+
             return redirect()->route('guest.tasks');
         }
 

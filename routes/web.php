@@ -101,6 +101,84 @@ Route::post('/guest/tasks/render', function (Request $request) {
     ]);
 })->name('guest.tasks.render');
 
+Route::get('/guest/tasks/{task}', function ($task) {
+
+    return view('tasks.show', [
+        'taskId' => $task,
+        'guestMode' => true,
+        'task' => null,
+    ]);
+})->name('guest.tasks.show');
+
+Route::post('/guest/tasks/{task}/render', function (
+    Request $request,
+    $task
+) {
+
+    $data = $request->validate([
+        'id' => ['required'],
+        'title' => ['required', 'string'],
+        'description' => ['nullable', 'string'],
+        'status' => ['required', 'string'],
+        'priority' => ['required', 'string'],
+        'due_date_time' => ['nullable'],
+        'completed_at' => ['nullable'],
+        'created_at' => ['nullable'],
+        'updated_at' => ['nullable'],
+        'deleted_at' => ['nullable'],
+    ]);
+
+    $guestTask = new Task();
+
+    $guestTask->setRawAttributes([
+        'id' => $data['id'],
+        'title' => $data['title'],
+        'description' => $data['description'] ?? '',
+        'status' => $data['status'],
+        'priority' => $data['priority'],
+        'due_date_time' => $data['due_date_time'] ?? null,
+        'completed_at' => $data['completed_at'] ?? null,
+        'created_at' => $data['created_at'] ?? null,
+        'updated_at' => $data['updated_at'] ?? null,
+        'deleted_at' => $data['deleted_at'] ?? null,
+    ]);
+
+    if ($guestTask->due_date_time) {
+        $guestTask->due_date_time = Carbon::parse(
+            $guestTask->due_date_time
+        );
+    }
+
+    if ($guestTask->completed_at) {
+        $guestTask->completed_at = Carbon::parse(
+            $guestTask->completed_at
+        );
+    }
+
+    if ($guestTask->created_at) {
+        $guestTask->created_at = Carbon::parse(
+            $guestTask->created_at
+        );
+    }
+
+    if ($guestTask->updated_at) {
+        $guestTask->updated_at = Carbon::parse(
+            $guestTask->updated_at
+        );
+    }
+
+    if ($guestTask->deleted_at) {
+        $guestTask->deleted_at = Carbon::parse(
+            $guestTask->deleted_at
+        );
+    }
+
+    return view('tasks.partials.task-details', [
+        'task' => $guestTask,
+        'guestMode' => true,
+    ]);
+})->name('guest.tasks.render-show');
+
 
 // Task routes
 
