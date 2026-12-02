@@ -1,5 +1,7 @@
 import "./profile";
 import "./tasks";
+import "./guest-mode/task-create";
+import "./guest-mode/task-list";
 
 const toggleButton = document.getElementById("navbar-toggle");
 const btnBar1 = document.getElementById("bar1");
@@ -22,4 +24,4 @@ import { createTaskStore } from "./task-store/TaskStoreFactory";
 
 const taskStore = createTaskStore();
 
-console.log("Task store:", taskStore);
+// console.log("Task store:", taskStore);

@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div class="status flex items-center"">
+    <div class="status flex items-center">
 
         <x-tasks.badge :value=" $task->status" :type="'status'" />
 

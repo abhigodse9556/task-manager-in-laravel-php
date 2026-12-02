@@ -26,7 +26,7 @@
         </div>
         @endif
 
-        <form method="POST" action="/tasks">
+        <form method="POST" action="/tasks" id="task-create-form">
 
             @csrf
 
