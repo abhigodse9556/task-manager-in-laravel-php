@@ -31,16 +31,22 @@ Route::get('/guest/tasks', function () {
 
     session(['guest_mode' => true]);
 
-    return view('tasks.index', [
-        'tasks' => collect(),
-        'guestMode' => true,
-    ]);
+    return response()
+        ->view('tasks.index', [
+            'tasks' => collect(),
+            'guestMode' => true,
+        ])
+        ->cookie(
+            'guest_mode',
+            '1',
+            525600
+        );
 })->name('guest.tasks');
 
 
 // Task routes
 
-Route::middleware(['guest.mode', 'auth'])->group(function () {
+Route::middleware(['guest.mode'])->group(function () {
 
     Route::get('/tasks/bin', [TaskController::class, 'bin'])
         ->name('tasks.bin');
