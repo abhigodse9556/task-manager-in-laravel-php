@@ -31,6 +31,13 @@ class GuestModeMiddleware
                 );
             }
 
+            if ($request->routeIs('tasks.edit')) {
+                return redirect()->route(
+                    'guest.tasks.edit',
+                    $request->route('task')
+                );
+            }
+
             return redirect()->route('guest.tasks');
         }
 

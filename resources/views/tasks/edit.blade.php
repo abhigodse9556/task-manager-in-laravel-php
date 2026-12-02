@@ -8,29 +8,53 @@
 
         <div class="flex gap-4 items-center">
 
-            <a href="{{ route('tasks.index') }}" class="back">
+            <a
+                href="{{ ($guestMode ?? false)
+                    ? route('guest.tasks')
+                    : route('tasks.index') }}"
+                class="back">
                 ←
             </a>
 
             <h1>Edit Task</h1>
+
         </div>
 
+
         @if ($errors->any())
+
         <div>
+
             <strong>Please fix the following errors:</strong>
 
             <ul>
+
                 @foreach ($errors->all() as $error)
-                <li class="error">{{ $error }}</li>
+
+                <li class="error">
+                    {{ $error }}
+                </li>
+
                 @endforeach
+
             </ul>
+
         </div>
+
         @endif
 
-        <form method="POST" action="/tasks/{{ $task->id }}">
+
+        <form
+            id="task-edit-form"
+            method="POST"
+            data-task-id="{{ $guestMode ?? false ? $taskId : $task->id }}"
+            action="{{ $guestMode ?? false
+                ? '#'
+                : '/tasks/' . $task->id }}">
 
             @csrf
             @method('PUT')
+
 
             <label for="title">
                 Task Title
@@ -40,7 +64,8 @@
                 type="text"
                 id="title"
                 name="title"
-                value="{{ $task->title }}">
+                value="{{ $task->title ?? '' }}">
+
 
             <label for="description">
                 Task Description
@@ -49,7 +74,8 @@
             <textarea
                 id="description"
                 name="description"
-                placeholder="Enter task description">{{ $task->description }}</textarea>
+                placeholder="Enter task description">{{ $task->description ?? '' }}</textarea>
+
 
             <label for="status">
                 Status
@@ -58,21 +84,22 @@
             <select id="status" name="status">
 
                 <option value="Pending"
-                    {{ $task->status === 'Pending' ? 'selected' : '' }}>
+                    {{ ($task->status ?? '') === 'Pending' ? 'selected' : '' }}>
                     Pending
                 </option>
 
                 <option value="In Progress"
-                    {{ $task->status === 'In Progress' ? 'selected' : '' }}>
+                    {{ ($task->status ?? '') === 'In Progress' ? 'selected' : '' }}>
                     In Progress
                 </option>
 
                 <option value="Completed"
-                    {{ $task->status === 'Completed' ? 'selected' : '' }}>
+                    {{ ($task->status ?? '') === 'Completed' ? 'selected' : '' }}>
                     Completed
                 </option>
 
             </select>
+
 
             <label for="due_date_time">
                 Due Date and Time
@@ -82,7 +109,10 @@
                 type="datetime-local"
                 id="due_date_time"
                 name="due_date_time"
-                value="{{ $task->due_date_time ? $task->due_date_time->format('Y-m-d\TH:i') : '' }}">
+                value="{{ $task?->due_date_time
+                    ? $task->due_date_time->format('Y-m-d\TH:i')
+                    : '' }}">
+
 
             <label for="priority">
                 Priority
@@ -91,23 +121,26 @@
             <select id="priority" name="priority">
 
                 <option value="Low"
-                    {{ $task->priority === 'Low' ? 'selected' : '' }}>
+                    {{ ($task->priority ?? '') === 'Low' ? 'selected' : '' }}>
                     Low
                 </option>
 
                 <option value="Medium"
-                    {{ $task->priority === 'Medium' ? 'selected' : '' }}>
+                    {{ ($task->priority ?? '') === 'Medium' ? 'selected' : '' }}>
                     Medium
                 </option>
 
                 <option value="High"
-                    {{ $task->priority === 'High' ? 'selected' : '' }}>
+                    {{ ($task->priority ?? '') === 'High' ? 'selected' : '' }}>
                     High
                 </option>
 
             </select>
 
-            <button class="button" type="submit">
+
+            <button
+                class="button"
+                type="submit">
                 Update Task
             </button>
 

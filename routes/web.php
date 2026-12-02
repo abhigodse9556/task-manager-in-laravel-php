@@ -179,6 +179,15 @@ Route::post('/guest/tasks/{task}/render', function (
     ]);
 })->name('guest.tasks.render-show');
 
+Route::get('/guest/tasks/{task}/edit', function ($task) {
+
+    return view('tasks.edit', [
+        'taskId' => $task,
+        'guestMode' => true,
+        'task' => null,
+    ]);
+})->name('guest.tasks.edit');
+
 
 // Task routes
 

@@ -3,6 +3,7 @@ import "./tasks";
 import "./guest-mode/task-create";
 import "./guest-mode/task-list";
 import "./guest-mode/task-show";
+import "./guest-mode/task-edit";
 
 const toggleButton = document.getElementById("navbar-toggle");
 const btnBar1 = document.getElementById("bar1");
