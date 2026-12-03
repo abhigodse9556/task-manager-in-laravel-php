@@ -1,4 +1,5 @@
 import { createTaskStore } from "../task-store/TaskStoreFactory";
+import { attachGuestBinActionHandlers } from "./task-bin-actions";
 
 if (document.body.dataset.guestMode === "true") {
     const taskStore = createTaskStore();
@@ -12,8 +13,6 @@ if (document.body.dataset.guestMode === "true") {
             }
 
             const tasks = await taskStore.getDeletedTasks();
-
-            console.log("Deleted tasks:", tasks);
 
             const response = await fetch("/guest/tasks/bin/render", {
                 method: "POST",
@@ -39,10 +38,14 @@ if (document.body.dataset.guestMode === "true") {
             const html = await response.text();
 
             taskList.outerHTML = html;
+
+            attachGuestBinActionHandlers();
         } catch (error) {
             console.error("Failed to load guest bin:", error);
         }
     }
+
+    window.renderGuestBin = renderGuestBin;
 
     renderGuestBin();
 }

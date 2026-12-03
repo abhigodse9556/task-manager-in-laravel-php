@@ -24,7 +24,7 @@
                 class="button btn-warning">
                 <x-heroicon-o-pencil-square class="h-6 w-6" />
             </a>
-
+            @if ($task->deleted_at)
             <form
                 method="POST"
                 action="{{ route('tasks.restore', $task->id) }}"
@@ -38,7 +38,7 @@
                 </x-button>
 
             </form>
-
+            @endif
             <form
                 method="POST"
                 action="{{ $task->deleted_at ? route('tasks.forceDelete', $task->id) : route('tasks.destroy', $task) }}">

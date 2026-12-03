@@ -50,8 +50,12 @@
         <div class="card-actions">
             <form
                 method="POST"
-                action="{{ route('tasks.restore', $task->id) }}"
-                style="display: inline;">
+                action="{{ $guestMode
+                ? '#'
+                : route('tasks.restore', $task->id) }}"
+                style="display: inline;"
+                data-guest-restore-form="{{ $guestMode ? 'true' : 'false' }}"
+                data-task-id="{{ $task->id }}">
                 @csrf
                 @method('PATCH')
                 <x-button class="button btn-success" type="submit">
@@ -61,8 +65,12 @@
 
             <form
                 method="POST"
-                action="{{ route('tasks.forceDelete', $task->id) }}"
-                style="display: inline;">
+                action="{{ $guestMode
+                ? '#'
+                : route('tasks.forceDelete', $task->id) }}"
+                style="display: inline;"
+                data-guest-force-delete-form="{{ $guestMode ? 'true' : 'false' }}"
+                data-task-id="{{ $task->id }}">
                 @csrf
                 @method('DELETE')
                 <x-button class="button btn-danger" type="submit">
