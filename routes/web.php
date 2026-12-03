@@ -30,6 +30,90 @@ Route::post('/login', [LoginController::class, 'login']);
 
 // Guest mode
 
+
+Route::get('/guest/tasks/bin', function () {
+
+    return view('tasks.bin', [
+        'tasks' => collect(),
+        'guestMode' => true,
+    ]);
+})->name('guest.tasks.bin');
+
+Route::post('/guest/tasks/bin/render', function (Request $request) {
+
+    $validated = $request->validate([
+        'tasks' => ['array'],
+
+        'tasks.*.id' => ['required'],
+        'tasks.*.title' => ['required', 'string'],
+        'tasks.*.description' => ['nullable', 'string'],
+        'tasks.*.status' => ['required', 'string'],
+        'tasks.*.priority' => ['required', 'string'],
+        'tasks.*.due_date_time' => ['nullable'],
+        'tasks.*.completed_at' => ['nullable'],
+        'tasks.*.created_at' => ['nullable'],
+        'tasks.*.updated_at' => ['nullable'],
+        'tasks.*.deleted_at' => ['nullable'],
+    ]);
+
+    $tasks = collect($validated['tasks'] ?? [])
+        ->map(function ($data) {
+
+            $task = new Task();
+
+            $task->setRawAttributes([
+                'id' => $data['id'],
+                'title' => $data['title'],
+                'description' => $data['description'] ?? '',
+                'status' => $data['status'],
+                'priority' => $data['priority'],
+                'due_date_time' => $data['due_date_time'] ?? null,
+                'completed_at' => $data['completed_at'] ?? null,
+                'created_at' => $data['created_at'] ?? null,
+                'updated_at' => $data['updated_at'] ?? null,
+                'deleted_at' => $data['deleted_at'] ?? null,
+            ]);
+
+            if ($task->due_date_time) {
+                $task->due_date_time = Carbon::parse(
+                    $task->due_date_time
+                );
+            }
+
+            if ($task->completed_at) {
+                $task->completed_at = Carbon::parse(
+                    $task->completed_at
+                );
+            }
+
+            if ($task->created_at) {
+                $task->created_at = Carbon::parse(
+                    $task->created_at
+                );
+            }
+
+            if ($task->updated_at) {
+                $task->updated_at = Carbon::parse(
+                    $task->updated_at
+                );
+            }
+
+            if ($task->deleted_at) {
+                $task->deleted_at = Carbon::parse(
+                    $task->deleted_at
+                );
+            }
+
+            return $task;
+        });
+
+    return view('tasks.partials.task-list', [
+        'tasks' => $tasks,
+        'guestMode' => true,
+        'bin' => true,
+    ]);
+})->name('guest.tasks.bin.render');
+
 Route::get('/guest/tasks', function () {
 
     session(['guest_mode' => true]);

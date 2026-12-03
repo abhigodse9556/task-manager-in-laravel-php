@@ -21,7 +21,8 @@
 
     <x-tasks.task-card
         :task="$task"
-        :guestMode="$guestMode ?? false" />
+        :guestMode="$guestMode ?? false"
+        :bin="$bin ?? false" />
 
     @endforeach
 

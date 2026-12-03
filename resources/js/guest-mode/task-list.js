@@ -1,12 +1,14 @@
 import { createTaskStore } from "../task-store/TaskStoreFactory";
 import { attachGuestDeleteHandlers } from "./task-delete";
 
-if (document.body.dataset.guestMode === "true") {
+const tasksIndexPage = document.querySelector('[data-page="tasks-index"]');
+
+if (tasksIndexPage && document.body.dataset.guestMode === "true") {
     const taskStore = createTaskStore();
 
     async function renderGuestTasks() {
         try {
-            const taskList = document.querySelector(".task-list");
+            const taskList = tasksIndexPage.querySelector(".task-list");
 
             if (!taskList) {
                 console.error("Guest task list not found.");

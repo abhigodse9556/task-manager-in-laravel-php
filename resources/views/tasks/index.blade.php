@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container task-container">
+<div class="container task-container" data-page="tasks-index">
 
     <div class="header">
 
