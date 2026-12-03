@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container task-container">
+<div class="container task-container" data-page="tasks-index">
 
     <div class="header">
 
@@ -28,24 +28,10 @@
     </div>
     <span id="apply-filter-btn" class="visible text-sm text-right underline md:hidden">Apply filters</span>
 
-    <div class="task-list">
-
-        @if ($tasks->isEmpty())
-        <div class="no-tasks-container">
-            <p>No tasks available.</p>
-            <a href="{{ route('tasks.create') }}" class="button">
-                + Create Task
-            </a>
-        </div>
-        @endif
-        @foreach ($tasks as $task)
-
-        <x-tasks.task-card
-            :task="$task" />
-
-        @endforeach
-
-    </div>
+    @include('tasks.partials.task-list', [
+    'tasks' => $tasks,
+    'guestMode' => $guestMode ?? false,
+    ])
 
 </div>
 

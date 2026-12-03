@@ -15,14 +15,11 @@
     </style>
 </head>
 
-<body>
+<body
+    data-authenticated="{{ auth()->check() ? 'true' : 'false' }}"
+    data-guest-mode="{{ ($guestMode ?? false) ? 'true' : 'false' }}">
 
-    <!-- <nav>
-        <div>Task Manager</div>
-        <x-button class="button">Sign In</x-button>
-    </nav> -->
-
-    <x-navbar />
+    <x-navbar :guestMode="$guestMode ?? false" />
 
     <main class="container main-container">
         @yield('content')
@@ -33,6 +30,7 @@
     @auth
     <x-profile />
     @endauth
+    <x-guest-profile />
 
 </body>
 
