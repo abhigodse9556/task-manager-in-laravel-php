@@ -1,3 +1,5 @@
+@props(['guestMode' => false])
+
 <div class="navbar-links">
     <div class="navlinks">
         <a href="{{ route('home') }}">Home</a>
@@ -15,6 +17,14 @@
     </x-button>
     @endauth
     @else
+    @if (!$guestMode)
     <x-button class="button" onclick="window.location.href='/login'">Sign In</x-button>
+    @else
+    <x-button id="guest-profile-toggle" class="profile-toggle cursor-pointer" type="button" onclick="window.location.href='#'">
+        <div class="profile-avatar guest-mode-avatar">
+            G
+        </div>
+    </x-button>
+    @endif
     @endif
 </div>

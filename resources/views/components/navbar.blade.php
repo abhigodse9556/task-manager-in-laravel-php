@@ -1,3 +1,5 @@
+@props(['guestMode' => false])
+
 <nav class="navbar">
 
     <div class="navbar-brand">
@@ -12,7 +14,7 @@
 
     <div id="mobile-menu" class="mobile-menu-overlay">
         <div class="mobile-menu">
-            <x-navbar.navlinks />
+            <x-navbar.navlinks :guestMode="$guestMode" />
         </div>
     </div>
 </nav>

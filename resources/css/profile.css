@@ -83,6 +83,10 @@ body.profile-sidebar-open {
     font-weight: 600;
 }
 
+.guest-mode-avatar {
+    background: #6b7280;
+}
+
 .profile-user h3 {
     margin: 0 0 4px;
     font-size: 1rem;
