@@ -22,11 +22,12 @@
         </a>
 
     </div>
-
+    @if (auth()->check())
     <div id="tasks-filter-block" class="tasks-filter-block">
         <x-tasks.filter-bar />
     </div>
     <span id="apply-filter-btn" class="visible text-sm text-right underline md:hidden">Apply filters</span>
+    @endif
 
     @include('tasks.partials.task-list', [
     'tasks' => $tasks,
