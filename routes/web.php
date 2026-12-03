@@ -98,6 +98,7 @@ Route::post('/guest/tasks/render', function (Request $request) {
 
     return view('tasks.partials.task-list', [
         'tasks' => $tasks,
+        'guestMode' => true,
     ]);
 })->name('guest.tasks.render');
 

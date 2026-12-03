@@ -1,42 +1,51 @@
 import { createTaskStore } from "../task-store/TaskStoreFactory";
+import { attachGuestDeleteHandlers } from "./task-delete";
 
-const taskList = document.querySelector(".task-list");
+if (document.body.dataset.guestMode === "true") {
+    const taskStore = createTaskStore();
 
-if (taskList) {
-    const isGuestMode = document.body.dataset.guestMode === "true";
+    async function renderGuestTasks() {
+        try {
+            const taskList = document.querySelector(".task-list");
 
-    if (isGuestMode) {
-        const taskStore = createTaskStore();
+            if (!taskList) {
+                console.error("Guest task list not found.");
+                return;
+            }
 
-        taskStore
-            .getTasks()
-            .then(async (tasks) => {
-                const response = await fetch("/guest/tasks/render", {
-                    method: "POST",
+            const tasks = await taskStore.getTasks();
 
-                    headers: {
-                        "Content-Type": "application/json",
-                        Accept: "text/html",
-                        "X-CSRF-TOKEN": document
-                            .querySelector('meta[name="csrf-token"]')
-                            ?.getAttribute("content"),
-                    },
+            const response = await fetch("/guest/tasks/render", {
+                method: "POST",
 
-                    body: JSON.stringify({
-                        tasks: tasks,
-                    }),
-                });
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "text/html",
+                    "X-CSRF-TOKEN": document
+                        .querySelector('meta[name="csrf-token"]')
+                        ?.getAttribute("content"),
+                },
 
-                if (!response.ok) {
-                    throw new Error("Failed to render guest tasks.");
-                }
-
-                const html = await response.text();
-
-                taskList.outerHTML = html;
-            })
-            .catch((error) => {
-                console.error("Failed to load guest tasks:", error);
+                body: JSON.stringify({
+                    tasks: tasks,
+                }),
             });
+
+            if (!response.ok) {
+                throw new Error("Failed to render guest tasks.");
+            }
+
+            const html = await response.text();
+
+            taskList.outerHTML = html;
+
+            attachGuestDeleteHandlers();
+        } catch (error) {
+            console.error("Failed to load guest tasks:", error);
+        }
     }
+
+    window.renderGuestTasks = renderGuestTasks;
+
+    renderGuestTasks();
 }

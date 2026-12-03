@@ -20,7 +20,8 @@
     @foreach ($tasks as $task)
 
     <x-tasks.task-card
-        :task="$task" />
+        :task="$task"
+        :guestMode="$guestMode ?? false" />
 
     @endforeach
 

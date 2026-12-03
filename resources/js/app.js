@@ -25,5 +25,3 @@ if (toggleButton) {
 import { createTaskStore } from "./task-store/TaskStoreFactory";
 
 const taskStore = createTaskStore();
-
-// console.log("Task store:", taskStore);

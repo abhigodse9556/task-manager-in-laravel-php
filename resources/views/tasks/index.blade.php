@@ -49,6 +49,7 @@
 
     @include('tasks.partials.task-list', [
     'tasks' => $tasks,
+    'guestMode' => $guestMode ?? false,
     ])
 
 </div>
