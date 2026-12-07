@@ -6,7 +6,7 @@
 
     <div class="footer-links">
         <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('tasks.index') }}">Tasks</a>
+        <a href="{{ auth()->check() ? route('tasks.index') : route('guest.tasks') }}">Tasks</a>
         <a href="{{ route('home') }}">About Us</a>
     </div>
 

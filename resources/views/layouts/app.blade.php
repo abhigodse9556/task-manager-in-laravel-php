@@ -10,7 +10,7 @@
     @yield('page-css')
 </head>
 <body
-    class="{{ ($isHomepage ?? false) ? 'homepage-body' : '' }}"
+    class="{{ ($isHomepage ?? false) ? 'homepage-body' : 'app-body' }}"
     data-authenticated="{{ auth()->check() ? 'true' : 'false' }}"
     data-guest-mode="{{ ($guestMode ?? false) ? 'true' : 'false' }}">
 

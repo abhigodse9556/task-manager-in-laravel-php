@@ -3,7 +3,7 @@
 <div class="navbar-links">
     <div class="navlinks">
         <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('tasks.index') }}">Tasks</a>
+        <a href="{{ $guestMode ? route('guest.tasks') : route('tasks.index') }}">Tasks</a>
     </div>
     @if (auth()->check())
     @auth

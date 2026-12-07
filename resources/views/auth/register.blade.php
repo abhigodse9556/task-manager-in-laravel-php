@@ -8,10 +8,9 @@
     <title>Register</title>
 
     @vite(['resources/css/app.css'])
-    @vite(['resources/css/auth.css'])
 </head>
 
-<body>
+<body class="app-body auth-page">
 
     <div class="container main-container auth-container">
 
