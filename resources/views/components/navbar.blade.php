@@ -3,7 +3,7 @@
 <nav class="navbar">
 
     <div class="navbar-brand">
-        <a href="{{ route('home') }}">Task Manager</a>
+        <a href="{{ route('home') }}">TaskFlow</a>
     </div>
 
     <div class="navbar-toggle" id="navbar-toggle">

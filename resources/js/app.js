@@ -10,3 +10,7 @@ import "./guest-mode/task-bin";
 import { createTaskStore } from "./task-store/TaskStoreFactory";
 
 const taskStore = createTaskStore();
+
+if (document.querySelector('.tf-home')) {
+    import('./homepage');
+}

@@ -1,7 +1,7 @@
 <div class="footer flex-col md:flex-row">
 
     <div class="navbar-brand h-[stretch] flex items-center">
-        <a href="{{ route('home') }}">Task Manager</a>
+        <a href="{{ route('home') }}">TaskFlow</a>
     </div>
 
     <div class="footer-links">
