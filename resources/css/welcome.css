@@ -178,7 +178,7 @@
     grid-template-columns: .93fr 1.07fr;
     align-items: center;
     gap: 42px;
-    padding-top: 76px;
+    padding-top: 108px;
     padding-bottom: 82px
 }
 
@@ -1147,7 +1147,7 @@
     .tf-hero {
         grid-template-columns: 1fr;
         gap: 25px;
-        padding-top: 75px
+        padding-top: 108px
     }
 
     .tf-hero-copy {
@@ -1245,7 +1245,7 @@
 
     .tf-hero {
         min-height: 0;
-        padding-top: 66px;
+        padding-top: 94px;
         padding-bottom: 53px
     }
 
